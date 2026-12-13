@@ -1,6 +1,6 @@
-package com.createastralneo.fixes.recipe;
+package com.createignition.fixes.recipe;
 
-import com.createastralneo.fixes.AstralNeoFixes;
+import com.createignition.fixes.IgnitionFixes;
 import com.google.gson.JsonArray;
 import com.google.gson.JsonElement;
 import com.google.gson.JsonObject;
@@ -59,10 +59,10 @@ public final class RecipeFormatFixes {
             }
             if (count > 0) {
                 fixed++;
-                AstralNeoFixes.LOGGER.info("Recipe fix: {} had {} ingredient(s) with \"id\" instead of \"item\"", entry.getKey(), count);
+                IgnitionFixes.LOGGER.info("Recipe fix: {} had {} ingredient(s) with \"id\" instead of \"item\"", entry.getKey(), count);
             }
         }
-        if (fixed > 0) AstralNeoFixes.LOGGER.info("Recipe fix: repaired {} recipes", fixed);
+        if (fixed > 0) IgnitionFixes.LOGGER.info("Recipe fix: repaired {} recipes", fixed);
     }
 
     /** Fixes one ingredient, which may be an object or an array of alternatives / ingredients. */

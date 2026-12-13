@@ -1,6 +1,6 @@
-package com.createastralneo.fixes.unify;
+package com.createignition.fixes.unify;
 
-import com.createastralneo.fixes.AstralNeoFixes;
+import com.createignition.fixes.IgnitionFixes;
 import java.util.List;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.registries.BuiltInRegistries;
@@ -48,7 +48,7 @@ public final class UnifyWorldgen {
                 .ifPresent(feature -> {
                     if (feature.config() instanceof LakeFeature.Configuration lake) {
                         BlockState state = lake.fluid().getState(RandomSource.create(), BlockPos.ZERO);
-                        AstralNeoFixes.LOGGER.info("Unification: {} places {}", id, BuiltInRegistries.BLOCK.getKey(state.getBlock()));
+                        IgnitionFixes.LOGGER.info("Unification: {} places {}", id, BuiltInRegistries.BLOCK.getKey(state.getBlock()));
                     }
                 });
     }
@@ -56,9 +56,9 @@ public final class UnifyWorldgen {
     private static void onAddPackFinders(AddPackFindersEvent event) {
         if (event.getPackType() != PackType.SERVER_DATA) return;
         if (oilLakesUnified(UnifyConfig.get())) {
-            event.addPackFinders(AstralNeoFixes.id("packs/unify_oil_lakes"), PackType.SERVER_DATA,
-                    Component.literal("Astral Neo Fixes: unified oil lakes"), PackSource.BUILT_IN, true, Pack.Position.TOP);
-            AstralNeoFixes.LOGGER.info("Unification: PneumaticCraft oil lakes will generate {}", TFMG_OIL);
+            event.addPackFinders(IgnitionFixes.id("packs/unify_oil_lakes"), PackType.SERVER_DATA,
+                    Component.literal("Ignition Fixes: unified oil lakes"), PackSource.BUILT_IN, true, Pack.Position.TOP);
+            IgnitionFixes.LOGGER.info("Unification: PneumaticCraft oil lakes will generate {}", TFMG_OIL);
         }
     }
 

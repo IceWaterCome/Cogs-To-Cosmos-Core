@@ -1,6 +1,6 @@
-package com.createastralneo.fixes.unify;
+package com.createignition.fixes.unify;
 
-import com.createastralneo.fixes.AstralNeoFixes;
+import com.createignition.fixes.IgnitionFixes;
 import java.util.ArrayList;
 import java.util.Collection;
 import java.util.HashMap;
@@ -107,7 +107,7 @@ public final class Unification {
                 }
                 raw.put(e.getKey(), updated);
             }
-            AstralNeoFixes.LOGGER.info("Unification: added {} preferred {} entries to tags", added, isItems ? "item" : "fluid");
+            IgnitionFixes.LOGGER.info("Unification: added {} preferred {} entries to tags", added, isItems ? "item" : "fluid");
         }
 
         if (isItems) setItems(map);
@@ -143,9 +143,9 @@ public final class Unification {
     }
 
     private static void log(String kind, UnifyMap map) {
-        AstralNeoFixes.LOGGER.info("Unification: {} {} groups, {} replaced", map.groups().size(), kind, map.replacements().size());
+        IgnitionFixes.LOGGER.info("Unification: {} {} groups, {} replaced", map.groups().size(), kind, map.replacements().size());
         map.groups().forEach((preferred, members) ->
-                AstralNeoFixes.LOGGER.info("  {} <- {}", preferred, members.subList(1, members.size())));
+                IgnitionFixes.LOGGER.info("  {} <- {}", preferred, members.subList(1, members.size())));
     }
 
     /** Builds a map from tags the client already has (synced from the server), for JEI. */

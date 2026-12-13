@@ -1,6 +1,6 @@
-package com.createastralneo.fixes.unify;
+package com.createignition.fixes.unify;
 
-import com.createastralneo.fixes.AstralNeoFixes;
+import com.createignition.fixes.IgnitionFixes;
 import com.google.gson.JsonArray;
 import com.google.gson.JsonElement;
 import com.google.gson.JsonObject;
@@ -53,11 +53,11 @@ public final class RecipeJsonRewriter {
             try {
                 rewriter.visitObject(json);
             } catch (RuntimeException e) {
-                AstralNeoFixes.LOGGER.warn("Unification: could not rewrite recipe {}", entry.getKey(), e);
+                IgnitionFixes.LOGGER.warn("Unification: could not rewrite recipe {}", entry.getKey(), e);
             }
             if (rewriter.changedValues != before) changedRecipes++;
         }
-        AstralNeoFixes.LOGGER.info("Unification: rewrote {} ids in {} recipes", rewriter.changedValues, changedRecipes);
+        IgnitionFixes.LOGGER.info("Unification: rewrote {} ids in {} recipes", rewriter.changedValues, changedRecipes);
     }
 
     private boolean isIgnored(ResourceLocation id, JsonObject json) {

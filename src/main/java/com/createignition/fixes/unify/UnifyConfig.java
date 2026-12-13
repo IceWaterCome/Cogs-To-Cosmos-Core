@@ -1,6 +1,6 @@
-package com.createastralneo.fixes.unify;
+package com.createignition.fixes.unify;
 
-import com.createastralneo.fixes.AstralNeoFixes;
+import com.createignition.fixes.IgnitionFixes;
 import com.google.gson.Gson;
 import com.google.gson.GsonBuilder;
 import com.google.gson.JsonParseException;
@@ -16,14 +16,14 @@ import java.util.List;
 import net.neoforged.fml.loading.FMLPaths;
 
 /**
- * Unification settings, read from {@code config/astralneofixes/unify.json}.
+ * Unification settings, read from {@code config/ignitionfixes/unify.json}.
  *
  * <p>The file is created from the bundled default on first start and re-read whenever it
  * changes, so edits apply on the next {@code /reload} (recipes, tags, drops) or world join (JEI).
  */
 public final class UnifyConfig {
     private static final Gson GSON = new GsonBuilder().setPrettyPrinting().disableHtmlEscaping().create();
-    private static final String DEFAULT_RESOURCE = "/assets/astralneofixes/default-unify.json";
+    private static final String DEFAULT_RESOURCE = "/assets/ignitionfixes/default-unify.json";
 
     private static UnifyConfig current;
     private static FileTime currentStamp;
@@ -75,7 +75,7 @@ public final class UnifyConfig {
     }
 
     public static synchronized UnifyConfig get() {
-        Path file = FMLPaths.CONFIGDIR.get().resolve(AstralNeoFixes.MOD_ID).resolve("unify.json");
+        Path file = FMLPaths.CONFIGDIR.get().resolve(IgnitionFixes.MOD_ID).resolve("unify.json");
         try {
             if (!Files.exists(file)) {
                 Files.createDirectories(file.getParent());
@@ -91,10 +91,10 @@ public final class UnifyConfig {
                     current = parsed != null ? parsed.normalize() : new UnifyConfig();
                 }
                 currentStamp = stamp;
-                AstralNeoFixes.LOGGER.info("Loaded unification config from {}", file);
+                IgnitionFixes.LOGGER.info("Loaded unification config from {}", file);
             }
         } catch (IOException | JsonParseException e) {
-            AstralNeoFixes.LOGGER.error("Could not read {}, unification is off until it is fixed", file, e);
+            IgnitionFixes.LOGGER.error("Could not read {}, unification is off until it is fixed", file, e);
             UnifyConfig off = new UnifyConfig();
             off.enabled = false;
             current = off;

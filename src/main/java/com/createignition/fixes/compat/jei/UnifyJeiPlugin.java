@@ -1,9 +1,9 @@
-package com.createastralneo.fixes.compat.jei;
+package com.createignition.fixes.compat.jei;
 
-import com.createastralneo.fixes.AstralNeoFixes;
-import com.createastralneo.fixes.unify.UnifyConfig;
-import com.createastralneo.fixes.unify.UnifyMap;
-import com.createastralneo.fixes.unify.Unification;
+import com.createignition.fixes.IgnitionFixes;
+import com.createignition.fixes.unify.UnifyConfig;
+import com.createignition.fixes.unify.UnifyMap;
+import com.createignition.fixes.unify.Unification;
 import java.util.ArrayList;
 import java.util.List;
 import mezz.jei.api.IModPlugin;
@@ -30,7 +30,7 @@ import net.neoforged.neoforge.fluids.FluidStack;
 public final class UnifyJeiPlugin implements IModPlugin {
     @Override
     public ResourceLocation getPluginUid() {
-        return AstralNeoFixes.id("unify");
+        return IgnitionFixes.id("unify");
     }
 
     @Override
@@ -59,6 +59,6 @@ public final class UnifyJeiPlugin implements IModPlugin {
         if (!hiddenFluids.isEmpty()) {
             runtime.getIngredientManager().removeIngredientsAtRuntime(NeoForgeTypes.FLUID_STACK, hiddenFluids);
         }
-        AstralNeoFixes.LOGGER.info("Unification: hid {} items and {} fluids in JEI", hiddenItems.size(), hiddenFluids.size());
+        IgnitionFixes.LOGGER.info("Unification: hid {} items and {} fluids in JEI", hiddenItems.size(), hiddenFluids.size());
     }
 }

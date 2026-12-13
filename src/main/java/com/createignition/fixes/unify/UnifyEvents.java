@@ -1,4 +1,4 @@
-package com.createastralneo.fixes.unify;
+package com.createignition.fixes.unify;
 
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.entity.item.ItemEntity;

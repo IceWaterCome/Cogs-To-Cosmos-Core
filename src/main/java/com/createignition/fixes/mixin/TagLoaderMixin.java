@@ -1,6 +1,6 @@
-package com.createastralneo.fixes.mixin;
+package com.createignition.fixes.mixin;
 
-import com.createastralneo.fixes.unify.Unification;
+import com.createignition.fixes.unify.Unification;
 import java.util.Collection;
 import java.util.List;
 import java.util.Map;
@@ -21,7 +21,7 @@ public abstract class TagLoaderMixin<T> {
     private String directory;
 
     @Inject(method = "build(Ljava/util/Map;)Ljava/util/Map;", at = @At("RETURN"))
-    private void astralneofixes$unify(Map<ResourceLocation, List<TagLoader.EntryWithSource>> entries,
+    private void ignitionfixes$unify(Map<ResourceLocation, List<TagLoader.EntryWithSource>> entries,
                                       CallbackInfoReturnable<Map<ResourceLocation, Collection<T>>> cir) {
         Unification.onTagsBuilt(directory, cir.getReturnValue());
     }

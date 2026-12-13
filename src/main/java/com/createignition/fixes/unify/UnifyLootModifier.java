@@ -1,4 +1,4 @@
-package com.createastralneo.fixes.unify;
+package com.createignition.fixes.unify;
 
 import com.mojang.serialization.MapCodec;
 import com.mojang.serialization.codecs.RecordCodecBuilder;
