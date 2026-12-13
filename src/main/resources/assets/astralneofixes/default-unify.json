@@ -1,0 +1,59 @@
+{
+  "enabled": true,
+  "modPriorities": [
+    "minecraft",
+    "create",
+    "tfmg",
+    "createdeco",
+    "create_new_age",
+    "ad_astra",
+    "pneumaticcraft"
+  ],
+  "items": {
+    "tagPrefixes": [
+      "c:ingots/",
+      "c:nuggets/",
+      "c:plates/",
+      "c:dusts/",
+      "c:gears/",
+      "c:rods/",
+      "c:wires/",
+      "c:gems/",
+      "c:raw_materials/",
+      "c:storage_blocks/"
+    ],
+    "tags": [],
+    "groups": [],
+    "ignoredTags": [],
+    "ignored": [],
+    "preferred": []
+  },
+  "fluids": {
+    "tagPrefixes": [],
+    "tags": [
+      "c:crude_oil",
+      "c:oil",
+      "c:diesel",
+      "c:biodiesel",
+      "c:gasoline",
+      "c:kerosene",
+      "c:lpg",
+      "c:hydrogen",
+      "c:ethanol"
+    ],
+    "groups": [
+      ["tfmg:crude_oil", "pneumaticcraft:oil", "ad_astra:oil"],
+      ["tfmg:hydrogen", "ad_astra:hydrogen"]
+    ],
+    "ignoredTags": [],
+    "ignored": [],
+    "preferred": []
+  },
+  "propagateTags": true,
+  "rewriteRecipes": true,
+  "ignoredRecipes": [],
+  "ignoredRecipeTypes": [],
+  "convertDrops": true,
+  "convertInventories": true,
+  "hideInJei": true
+}
