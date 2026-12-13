@@ -1,6 +1,6 @@
 {
   "replace": false,
   "entries": [
-    "cogstocosmosfixes:unify_drops"
+    "ctccore:unify_drops"
   ]
 }

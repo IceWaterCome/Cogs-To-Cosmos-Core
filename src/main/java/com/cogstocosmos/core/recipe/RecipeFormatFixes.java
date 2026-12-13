@@ -1,6 +1,6 @@
-package com.cogstocosmos.fixes.recipe;
+package com.cogstocosmos.core.recipe;
 
-import com.cogstocosmos.fixes.CogsToCosmosFixes;
+import com.cogstocosmos.core.CogsToCosmosCore;
 import com.google.gson.JsonArray;
 import com.google.gson.JsonElement;
 import com.google.gson.JsonObject;
@@ -59,10 +59,10 @@ public final class RecipeFormatFixes {
             }
             if (count > 0) {
                 fixed++;
-                CogsToCosmosFixes.LOGGER.info("Recipe fix: {} had {} ingredient(s) with \"id\" instead of \"item\"", entry.getKey(), count);
+                CogsToCosmosCore.LOGGER.info("Recipe fix: {} had {} ingredient(s) with \"id\" instead of \"item\"", entry.getKey(), count);
             }
         }
-        if (fixed > 0) CogsToCosmosFixes.LOGGER.info("Recipe fix: repaired {} recipes", fixed);
+        if (fixed > 0) CogsToCosmosCore.LOGGER.info("Recipe fix: repaired {} recipes", fixed);
     }
 
     /** Fixes one ingredient, which may be an object or an array of alternatives / ingredients. */

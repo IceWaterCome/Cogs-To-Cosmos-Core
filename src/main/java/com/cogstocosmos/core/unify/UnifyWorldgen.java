@@ -1,6 +1,6 @@
-package com.cogstocosmos.fixes.unify;
+package com.cogstocosmos.core.unify;
 
-import com.cogstocosmos.fixes.CogsToCosmosFixes;
+import com.cogstocosmos.core.CogsToCosmosCore;
 import java.util.List;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.registries.BuiltInRegistries;
@@ -48,7 +48,7 @@ public final class UnifyWorldgen {
                 .ifPresent(feature -> {
                     if (feature.config() instanceof LakeFeature.Configuration lake) {
                         BlockState state = lake.fluid().getState(RandomSource.create(), BlockPos.ZERO);
-                        CogsToCosmosFixes.LOGGER.info("Unification: {} places {}", id, BuiltInRegistries.BLOCK.getKey(state.getBlock()));
+                        CogsToCosmosCore.LOGGER.info("Unification: {} places {}", id, BuiltInRegistries.BLOCK.getKey(state.getBlock()));
                     }
                 });
     }
@@ -56,9 +56,9 @@ public final class UnifyWorldgen {
     private static void onAddPackFinders(AddPackFindersEvent event) {
         if (event.getPackType() != PackType.SERVER_DATA) return;
         if (oilLakesUnified(UnifyConfig.get())) {
-            event.addPackFinders(CogsToCosmosFixes.id("packs/unify_oil_lakes"), PackType.SERVER_DATA,
-                    Component.literal("Cogs to Cosmos Fixes: unified oil lakes"), PackSource.BUILT_IN, true, Pack.Position.TOP);
-            CogsToCosmosFixes.LOGGER.info("Unification: PneumaticCraft oil lakes will generate {}", TFMG_OIL);
+            event.addPackFinders(CogsToCosmosCore.id("packs/unify_oil_lakes"), PackType.SERVER_DATA,
+                    Component.literal("Cogs to Cosmos Core: unified oil lakes"), PackSource.BUILT_IN, true, Pack.Position.TOP);
+            CogsToCosmosCore.LOGGER.info("Unification: PneumaticCraft oil lakes will generate {}", TFMG_OIL);
         }
     }
 

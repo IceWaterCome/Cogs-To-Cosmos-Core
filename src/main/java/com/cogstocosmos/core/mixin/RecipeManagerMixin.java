@@ -1,7 +1,7 @@
-package com.cogstocosmos.fixes.mixin;
+package com.cogstocosmos.core.mixin;
 
-import com.cogstocosmos.fixes.recipe.RecipeFormatFixes;
-import com.cogstocosmos.fixes.unify.RecipeJsonRewriter;
+import com.cogstocosmos.core.recipe.RecipeFormatFixes;
+import com.cogstocosmos.core.unify.RecipeJsonRewriter;
 import com.google.gson.JsonElement;
 import java.util.Map;
 import net.minecraft.resources.ResourceLocation;
@@ -22,7 +22,7 @@ import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
 public abstract class RecipeManagerMixin {
     @Inject(method = "apply(Ljava/util/Map;Lnet/minecraft/server/packs/resources/ResourceManager;Lnet/minecraft/util/profiling/ProfilerFiller;)V",
             at = @At("HEAD"))
-    private void cogstocosmosfixes$editRecipes(Map<ResourceLocation, JsonElement> recipes, ResourceManager resources,
+    private void ctccore$editRecipes(Map<ResourceLocation, JsonElement> recipes, ResourceManager resources,
                                       ProfilerFiller profiler, CallbackInfo ci) {
         RecipeFormatFixes.apply(recipes);
         RecipeJsonRewriter.rewrite(recipes);

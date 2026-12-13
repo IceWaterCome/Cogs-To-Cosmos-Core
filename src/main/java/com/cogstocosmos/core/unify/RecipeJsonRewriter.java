@@ -1,6 +1,6 @@
-package com.cogstocosmos.fixes.unify;
+package com.cogstocosmos.core.unify;
 
-import com.cogstocosmos.fixes.CogsToCosmosFixes;
+import com.cogstocosmos.core.CogsToCosmosCore;
 import com.google.gson.JsonArray;
 import com.google.gson.JsonElement;
 import com.google.gson.JsonObject;
@@ -53,11 +53,11 @@ public final class RecipeJsonRewriter {
             try {
                 rewriter.visitObject(json);
             } catch (RuntimeException e) {
-                CogsToCosmosFixes.LOGGER.warn("Unification: could not rewrite recipe {}", entry.getKey(), e);
+                CogsToCosmosCore.LOGGER.warn("Unification: could not rewrite recipe {}", entry.getKey(), e);
             }
             if (rewriter.changedValues != before) changedRecipes++;
         }
-        CogsToCosmosFixes.LOGGER.info("Unification: rewrote {} ids in {} recipes", rewriter.changedValues, changedRecipes);
+        CogsToCosmosCore.LOGGER.info("Unification: rewrote {} ids in {} recipes", rewriter.changedValues, changedRecipes);
     }
 
     private boolean isIgnored(ResourceLocation id, JsonObject json) {

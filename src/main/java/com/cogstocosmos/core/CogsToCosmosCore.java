@@ -1,9 +1,9 @@
-package com.cogstocosmos.fixes;
+package com.cogstocosmos.core;
 
-import com.cogstocosmos.fixes.unify.UnifyConfig;
-import com.cogstocosmos.fixes.unify.UnifyEvents;
-import com.cogstocosmos.fixes.unify.UnifyLootModifier;
-import com.cogstocosmos.fixes.unify.UnifyWorldgen;
+import com.cogstocosmos.core.unify.UnifyConfig;
+import com.cogstocosmos.core.unify.UnifyEvents;
+import com.cogstocosmos.core.unify.UnifyLootModifier;
+import com.cogstocosmos.core.unify.UnifyWorldgen;
 import com.mojang.logging.LogUtils;
 import com.mojang.serialization.MapCodec;
 import net.minecraft.resources.ResourceLocation;
@@ -21,13 +21,13 @@ import org.slf4j.Logger;
  * <p>Features:
  * <ul>
  *   <li>Unification: one preferred item / fluid for every group of equivalent ones
- *       (see {@link com.cogstocosmos.fixes.unify.Unification}), including world generation
- *       (see {@link com.cogstocosmos.fixes.unify.UnifyWorldgen}).</li>
+ *       (see {@link com.cogstocosmos.core.unify.Unification}), including world generation
+ *       (see {@link com.cogstocosmos.core.unify.UnifyWorldgen}).</li>
  * </ul>
  */
-@Mod(CogsToCosmosFixes.MOD_ID)
-public final class CogsToCosmosFixes {
-    public static final String MOD_ID = "cogstocosmosfixes";
+@Mod(CogsToCosmosCore.MOD_ID)
+public final class CogsToCosmosCore {
+    public static final String MOD_ID = "ctccore";
     public static final Logger LOGGER = LogUtils.getLogger();
 
     private static final DeferredRegister<MapCodec<? extends IGlobalLootModifier>> LOOT_MODIFIERS =
@@ -37,7 +37,7 @@ public final class CogsToCosmosFixes {
         LOOT_MODIFIERS.register("unify", () -> UnifyLootModifier.CODEC);
     }
 
-    public CogsToCosmosFixes(IEventBus modBus) {
+    public CogsToCosmosCore(IEventBus modBus) {
         LOOT_MODIFIERS.register(modBus);
         UnifyConfig.get(); // create the default config file early so it is easy to find
         UnifyEvents.register(NeoForge.EVENT_BUS);

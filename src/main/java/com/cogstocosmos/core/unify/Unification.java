@@ -1,6 +1,6 @@
-package com.cogstocosmos.fixes.unify;
+package com.cogstocosmos.core.unify;
 
-import com.cogstocosmos.fixes.CogsToCosmosFixes;
+import com.cogstocosmos.core.CogsToCosmosCore;
 import java.util.ArrayList;
 import java.util.Collection;
 import java.util.HashMap;
@@ -107,7 +107,7 @@ public final class Unification {
                 }
                 raw.put(e.getKey(), updated);
             }
-            CogsToCosmosFixes.LOGGER.info("Unification: added {} preferred {} entries to tags", added, isItems ? "item" : "fluid");
+            CogsToCosmosCore.LOGGER.info("Unification: added {} preferred {} entries to tags", added, isItems ? "item" : "fluid");
         }
 
         if (isItems) setItems(map);
@@ -143,9 +143,9 @@ public final class Unification {
     }
 
     private static void log(String kind, UnifyMap map) {
-        CogsToCosmosFixes.LOGGER.info("Unification: {} {} groups, {} replaced", map.groups().size(), kind, map.replacements().size());
+        CogsToCosmosCore.LOGGER.info("Unification: {} {} groups, {} replaced", map.groups().size(), kind, map.replacements().size());
         map.groups().forEach((preferred, members) ->
-                CogsToCosmosFixes.LOGGER.info("  {} <- {}", preferred, members.subList(1, members.size())));
+                CogsToCosmosCore.LOGGER.info("  {} <- {}", preferred, members.subList(1, members.size())));
     }
 
     /** Builds a map from tags the client already has (synced from the server), for JEI. */

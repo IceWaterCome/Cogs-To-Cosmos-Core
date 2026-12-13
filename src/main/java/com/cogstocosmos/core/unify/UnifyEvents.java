@@ -1,4 +1,4 @@
-package com.cogstocosmos.fixes.unify;
+package com.cogstocosmos.core.unify;
 
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.entity.item.ItemEntity;

@@ -1,4 +1,4 @@
-package com.cogstocosmos.fixes.unify;
+package com.cogstocosmos.core.unify;
 
 import java.util.ArrayList;
 import java.util.Collection;

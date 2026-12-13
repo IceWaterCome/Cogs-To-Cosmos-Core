@@ -1,4 +1,4 @@
-package com.cogstocosmos.fixes.unify;
+package com.cogstocosmos.core.unify;
 
 import com.mojang.serialization.MapCodec;
 import com.mojang.serialization.codecs.RecordCodecBuilder;
