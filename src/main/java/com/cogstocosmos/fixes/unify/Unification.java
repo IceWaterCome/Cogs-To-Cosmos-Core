@@ -1,6 +1,6 @@
-package com.createignition.fixes.unify;
+package com.cogstocosmos.fixes.unify;
 
-import com.createignition.fixes.IgnitionFixes;
+import com.cogstocosmos.fixes.CogsToCosmosFixes;
 import java.util.ArrayList;
 import java.util.Collection;
 import java.util.HashMap;
@@ -107,7 +107,7 @@ public final class Unification {
                 }
                 raw.put(e.getKey(), updated);
             }
-            IgnitionFixes.LOGGER.info("Unification: added {} preferred {} entries to tags", added, isItems ? "item" : "fluid");
+            CogsToCosmosFixes.LOGGER.info("Unification: added {} preferred {} entries to tags", added, isItems ? "item" : "fluid");
         }
 
         if (isItems) setItems(map);
@@ -143,9 +143,9 @@ public final class Unification {
     }
 
     private static void log(String kind, UnifyMap map) {
-        IgnitionFixes.LOGGER.info("Unification: {} {} groups, {} replaced", map.groups().size(), kind, map.replacements().size());
+        CogsToCosmosFixes.LOGGER.info("Unification: {} {} groups, {} replaced", map.groups().size(), kind, map.replacements().size());
         map.groups().forEach((preferred, members) ->
-                IgnitionFixes.LOGGER.info("  {} <- {}", preferred, members.subList(1, members.size())));
+                CogsToCosmosFixes.LOGGER.info("  {} <- {}", preferred, members.subList(1, members.size())));
     }
 
     /** Builds a map from tags the client already has (synced from the server), for JEI. */

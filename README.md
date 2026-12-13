@@ -1,6 +1,6 @@
-# Create: Ignition Fixes
+# Create: Cogs to Cosmos Fixes
 
-A NeoForge 1.21.1 mod (mod id `ignitionfixes`) for the Create: Ignition modpack: item and fluid unification, and repairs for broken recipe JSON.
+A NeoForge 1.21.1 mod (mod id `cogstocosmosfixes`) for the Create: Cogs to Cosmos modpack: item and fluid unification, and repairs for broken recipe JSON.
 
 Versions (Minecraft, NeoForge, JEI) are in [gradle.properties](gradle.properties); keep them in step with the modpack's `pack.toml`.
 
@@ -17,7 +17,7 @@ Versions (Minecraft, NeoForge, JEI) are in [gradle.properties](gradle.properties
 | Task | Command |
 | --- | --- |
 | Build | `.\gradlew build` (jar in `build/libs/`) |
-| Test in the local modpack | `.\gradlew installToPack`, then `packwiz refresh` in the modpack. Expects the workspace layout (`<root>/mods/ignition-fixes` next to `<root>/modpack`); pass `-PpackDir=<path>` otherwise |
+| Test in the local modpack | `.\gradlew installToPack`, then `packwiz refresh` in the modpack. Expects the workspace layout (`<root>/mods/cogs-to-cosmos-fixes` next to `<root>/modpack`); pass `-PpackDir=<path>` otherwise |
 | Dev client / server | `.\gradlew runClient` / `runServer` (game folder: `run/`; drop other mod jars into `run/mods/` to test against them) |
 | IDE | Open this folder in IntelliJ IDEA as a Gradle project |
 
@@ -25,7 +25,7 @@ Versions (Minecraft, NeoForge, JEI) are in [gradle.properties](gradle.properties
 
 1. Bump `mod_version` in [gradle.properties](gradle.properties) and commit.
 2. Tag and push: `git tag v0.1.0; git push origin v0.1.0`. CI ([release.yml](.github/workflows/release.yml)) builds the jar and attaches it to a GitHub Release.
-3. In the modpack, point the mod's `.pw.toml` at the new release asset (`packwiz url add` with the asset URL) and remove any local `mods/ignitionfixes.jar` left by `installToPack`.
+3. In the modpack, point the mod's `.pw.toml` at the new release asset (`packwiz url add` with the asset URL) and remove any local `mods/cogstocosmosfixes.jar` left by `installToPack`.
 
 ## Unification
 
@@ -41,7 +41,7 @@ Several mods add the same material (steel from TFMG and Ad Astra, crude oil from
 
 The server log lists every group on each load (`Unification: ... <- [...]`): check it after adding mods.
 
-Config: `config/ignitionfixes/unify.json` (the modpack ships `config/ignitionfixes/unify.json`; the mod writes [the default](src/main/resources/assets/ignitionfixes/default-unify.json) if the file is missing). It is re-read on change, so `/reload` applies edits to tags, recipes and drops; JEI updates on the next world join.
+Config: `config/cogstocosmosfixes/unify.json` (the modpack ships `config/cogstocosmosfixes/unify.json`; the mod writes [the default](src/main/resources/assets/cogstocosmosfixes/default-unify.json) if the file is missing). It is re-read on change, so `/reload` applies edits to tags, recipes and drops; JEI updates on the next world join.
 
 | Key | Meaning |
 | --- | --- |
