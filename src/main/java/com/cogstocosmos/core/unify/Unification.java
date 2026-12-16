@@ -84,7 +84,7 @@ public final class Unification {
         });
 
         UnifyMap map = isItems
-                ? UnifyMap.build(ids, config.items, config.modPriorities, id -> true)
+                ? UnifyMap.build(ids, config.items, config.modPriorities, Unification::isRegisteredItem)
                 : UnifyMap.build(ids, config.fluids, config.modPriorities, Unification::isSourceFluid);
         log(isItems ? "item" : "fluid", map);
 
@@ -123,6 +123,11 @@ public final class Unification {
         });
         itemObjects = Map.copyOf(objects);
         items = map;
+    }
+
+    /** Item groups only hold registered items, so an explicit group may name a mod that is not installed. */
+    public static boolean isRegisteredItem(ResourceLocation id) {
+        return BuiltInRegistries.ITEM.containsKey(id);
     }
 
     /** Fluid groups only hold source fluids; flowing variants are never preferred or replaced. */

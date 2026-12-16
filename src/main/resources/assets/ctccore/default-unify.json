@@ -3,7 +3,7 @@
   "modPriorities": [
     "minecraft",
     "create",
-    "tfmg",
+    "createdieselgenerators",
     "createdeco",
     "create_new_age",
     "ad_astra",
@@ -23,9 +23,29 @@
       "c:storage_blocks/"
     ],
     "tags": [],
-    "groups": [],
-    "ignoredTags": [],
-    "ignored": [],
+    "groups": [
+      ["createdieselgenerators:crude_oil_bucket", "pneumaticcraft:oil_bucket", "ad_astra:oil_bucket", "oritech:still_oil_bucket"],
+      ["createdieselgenerators:diesel_bucket", "pneumaticcraft:diesel_bucket", "oritech:still_diesel_bucket"],
+      ["createdieselgenerators:gasoline_bucket", "pneumaticcraft:gasoline_bucket"],
+      ["createdieselgenerators:biodiesel_bucket", "pneumaticcraft:biodiesel_bucket", "oritech:still_biofuel_bucket"],
+      ["createdieselgenerators:ethanol_bucket", "pneumaticcraft:ethanol_bucket"],
+      ["createdieselgenerators:plant_oil_bucket", "pneumaticcraft:vegetable_oil_bucket"]
+    ],
+    "ignoredTags": [
+      "c:raw_materials/dyes/black",
+      "c:raw_materials/dyes/blue",
+      "c:raw_materials/dyes/cyan",
+      "c:raw_materials/dyes/light_gray",
+      "c:raw_materials/dyes/magenta",
+      "c:raw_materials/dyes/orange",
+      "c:raw_materials/dyes/pink",
+      "c:raw_materials/dyes/red",
+      "c:raw_materials/dyes/white",
+      "c:raw_materials/dyes/yellow"
+    ],
+    "ignored": [
+      "oritech:biosteel_ingot"
+    ],
     "preferred": []
   },
   "fluids": {
@@ -39,11 +59,11 @@
       "c:kerosene",
       "c:lpg",
       "c:hydrogen",
-      "c:ethanol"
+      "c:ethanol",
+      "c:plantoil"
     ],
     "groups": [
-      ["tfmg:crude_oil", "pneumaticcraft:oil", "ad_astra:oil"],
-      ["tfmg:hydrogen", "ad_astra:hydrogen"]
+      ["createdieselgenerators:crude_oil", "pneumaticcraft:oil", "ad_astra:oil"]
     ],
     "ignoredTags": [],
     "ignored": [],

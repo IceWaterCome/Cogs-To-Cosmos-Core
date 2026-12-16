@@ -38,7 +38,7 @@ public final class UnifyJeiPlugin implements IModPlugin {
         UnifyConfig config = UnifyConfig.get();
         if (!config.enabled || !config.hideInJei) return;
 
-        UnifyMap items = Unification.buildFromRegistry(BuiltInRegistries.ITEM, config.items, config.modPriorities, id -> true);
+        UnifyMap items = Unification.buildFromRegistry(BuiltInRegistries.ITEM, config.items, config.modPriorities, Unification::isRegisteredItem);
         UnifyMap fluids = Unification.buildFromRegistry(BuiltInRegistries.FLUID, config.fluids, config.modPriorities,
                 Unification::isSourceFluid);
 

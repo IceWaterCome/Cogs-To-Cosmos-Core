@@ -2,6 +2,7 @@ package com.cogstocosmos.core.unify;
 
 import com.cogstocosmos.core.CogsToCosmosCore;
 import java.util.List;
+import java.util.function.Predicate;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.core.registries.Registries;
@@ -24,12 +25,20 @@ import net.neoforged.neoforge.event.server.ServerStartedEvent;
  *
  * <p>World generation loads before tags, so the real {@link UnifyMap} does not exist yet when
  * these packs are picked. Each pack is turned on from the config alone instead (see
- * {@link #oilLakesUnified}). A pack is added at the top of the pack order, so its files win over
+ * {@link #oilLakeSource}). A pack is added at the top of the pack order, so its files win over
  * the mods' own.
  */
 public final class UnifyWorldgen {
+    private static final String PNC = "pneumaticcraft";
     private static final String PNC_OIL = "pneumaticcraft:oil";
-    private static final String TFMG_OIL = "tfmg:crude_oil";
+
+    /** A crude oil that can stand in for PneumaticCraft's, with the built-in pack that places it. */
+    record OilSource(String modId, String fluid, String pack) {
+    }
+
+    private static final List<OilSource> OIL_SOURCES = List.of(
+            new OilSource("tfmg", "tfmg:crude_oil", "packs/unify_oil_lakes"),
+            new OilSource("createdieselgenerators", "createdieselgenerators:crude_oil", "packs/unify_oil_lakes_cdg"));
 
     private UnifyWorldgen() {
     }
@@ -55,36 +64,50 @@ public final class UnifyWorldgen {
 
     private static void onAddPackFinders(AddPackFindersEvent event) {
         if (event.getPackType() != PackType.SERVER_DATA) return;
-        if (oilLakesUnified(UnifyConfig.get())) {
-            event.addPackFinders(CogsToCosmosCore.id("packs/unify_oil_lakes"), PackType.SERVER_DATA,
+        ModList mods = ModList.get();
+        OilSource oil = oilLakeSource(UnifyConfig.get(), mods::isLoaded);
+        if (oil != null) {
+            event.addPackFinders(CogsToCosmosCore.id(oil.pack()), PackType.SERVER_DATA,
                     Component.literal("Cogs to Cosmos Core: unified oil lakes"), PackSource.BUILT_IN, true, Pack.Position.TOP);
-            CogsToCosmosCore.LOGGER.info("Unification: PneumaticCraft oil lakes will generate {}", TFMG_OIL);
+            CogsToCosmosCore.LOGGER.info("Unification: PneumaticCraft oil lakes will generate {}", oil.fluid());
         }
     }
 
     /**
-     * True when the config makes {@code tfmg:crude_oil} replace {@code pneumaticcraft:oil}: both
-     * mods are loaded, unification is on, neither fluid is ignored, the two share an explicit
-     * group or PneumaticCraft oil is grouped by the {@code c:crude_oil} tag, and TFMG wins
-     * (listed as preferred, or ahead of PneumaticCraft in {@code modPriorities}).
+     * The crude oil that replaces {@code pneumaticcraft:oil} under this config, or {@code null}
+     * when PneumaticCraft's own oil stays: unification is on, PneumaticCraft is loaded, and among
+     * the loaded {@link #OIL_SOURCES} that are grouped with PneumaticCraft oil (a shared explicit
+     * group, or the {@code c:crude_oil} tag) the winner (listed as preferred, else earliest in
+     * {@code modPriorities}) beats PneumaticCraft.
      */
-    static boolean oilLakesUnified(UnifyConfig config) {
-        if (!config.enabled) return false;
-        ModList mods = ModList.get();
-        if (!mods.isLoaded("pneumaticcraft") || !mods.isLoaded("tfmg")) return false;
+    static OilSource oilLakeSource(UnifyConfig config, Predicate<String> isLoaded) {
+        if (!config.enabled || !isLoaded.test(PNC)) return null;
 
         UnifyConfig.Section fluids = config.fluids;
-        if (fluids.ignored.contains(PNC_OIL) || fluids.ignored.contains(TFMG_OIL)) return false;
-
-        boolean grouped = fluids.groups.stream()
-                .anyMatch(g -> g != null && g.contains(PNC_OIL) && g.contains(TFMG_OIL));
+        if (fluids.ignored.contains(PNC_OIL) || fluids.preferred.contains(PNC_OIL)) return null;
         boolean tagged = (fluids.tags.contains("c:crude_oil") || fluids.tags.contains("#c:crude_oil"))
                 && !fluids.ignoredTags.contains("c:crude_oil");
-        if (!grouped && !tagged) return false;
 
-        if (fluids.preferred.contains(TFMG_OIL)) return true;
-        if (fluids.preferred.contains(PNC_OIL)) return false;
-        return rank(config.modPriorities, "tfmg") < rank(config.modPriorities, "pneumaticcraft");
+        OilSource best = null;
+        for (OilSource oil : OIL_SOURCES) {
+            if (!isLoaded.test(oil.modId()) || fluids.ignored.contains(oil.fluid())) continue;
+            boolean grouped = fluids.groups.stream()
+                    .anyMatch(g -> g != null && g.contains(PNC_OIL) && g.contains(oil.fluid()));
+            if (!grouped && !tagged) continue;
+            if (best == null || score(config, oil) < score(config, best)) best = oil;
+        }
+        if (best == null) return null;
+        boolean wins = fluids.preferred.contains(best.fluid())
+                || rank(config.modPriorities, best.modId()) < rank(config.modPriorities, PNC)
+                // neither mod listed: alphabetical by id, as in UnifyMap
+                || (rank(config.modPriorities, best.modId()) == rank(config.modPriorities, PNC)
+                        && best.fluid().compareTo(PNC_OIL) < 0);
+        return wins ? best : null;
+    }
+
+    /** Lower is better: preferred ids first, then {@code modPriorities} order. */
+    private static long score(UnifyConfig config, OilSource oil) {
+        return config.fluids.preferred.contains(oil.fluid()) ? -1 : rank(config.modPriorities, oil.modId());
     }
 
     private static int rank(List<String> priorities, String modId) {
